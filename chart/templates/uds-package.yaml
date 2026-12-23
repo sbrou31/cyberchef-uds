@@ -1,0 +1,20 @@
+apiVersion: uds.dev/v1alpha1
+kind: Package
+metadata:
+  name: cyberchef
+spec:
+  network:
+    expose:
+      - service: cyberchef
+        selector:
+          app: cyberchef
+        gateway: tenant
+        host: cyberchef
+        port: {{ .Values.service.port }}
+  sso:
+    - name: CyberChef
+      clientId: uds-cyberchef
+      redirectUris:
+        - "https://cyberchef.uds.dev/login"
+      enableAuthserviceSelector:
+        app: cyberchef

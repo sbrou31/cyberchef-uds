@@ -1,0 +1,14 @@
+kind: ZarfPackageConfig
+metadata:
+  name: cyberchef
+  version: 0.4.0
+components:
+  - name: cyberchef
+    required: true
+    charts:
+      - name: cyberchef
+        namespace: cyberchef
+        localPath: chart
+        version: 0.4.0
+    images:
+      - cyberchef:11.7.0
